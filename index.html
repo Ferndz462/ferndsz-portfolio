@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FERNDSZ — portfólio</title>
+<meta name="claude:search" content="Site de portfólio de um designer gráfico em estilo colagem de revista e zine. Uma página vertical com capa animada de letras recortadas, projetos espalhados como recortes colados com fita, uma seção sobre mim e contato. Parece um fanzine punk ou uma revista recortada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Special+Elite&family=Permanent+Marker&family=Abril+Fatface&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: barulhento, punk, feito à mão — uma revista recortada
+   IDEA: a página é uma zine: capa, matérias coladas, carta do editor, classificados
+   PICTURE: a logo animada FERNDSZ em letras de revista sobre colagem dos próprios trabalhos
+   COLOUR and TYPE: papel branco e papel preto texturizados (scans do autor), tinta preta, rosa-choque, amarelo, vermelho; Anton + Special Elite + Archivo + Permanent Marker
+   LAYOUT: masthead fixo; recortes girados com fita; títulos montados com letras recortadas reais; recortes arrastáveis na capa */
+:root{color-scheme:light;--paper:#f3efe6;--ink:#121110;--pink:#e5197d;--yel:#f3c22b;--red:#d8261c;--blue:#2c3fb8;--kraft:#c9a36b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;background:#f0e1d6 url(img/paper-white.jpg) 0 0/900px auto repeat}
+.blk{background:#151413 url(img/paper-black.jpg) center/cover no-repeat;color:var(--paper)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.tw{font-family:"Special Elite",monospace}
+.tape{position:absolute;width:110px;height:30px;background:rgba(240,228,170,.72);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:3;clip-path:polygon(3% 0,97% 4%,100% 100%,0 92%)}
+.cutt{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin:0;line-height:0}
+.cutt img{height:clamp(52px,8.4vw,108px);width:auto;transform:rotate(var(--r,0deg)) translateY(var(--y,0px));filter:drop-shadow(2px 4px 2px rgba(0,0,0,.28));margin-right:-.15vw}
+.cutt .gap{width:clamp(16px,2.4vw,34px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{position:sticky;top:0;z-index:50;box-shadow:0 2px 0 rgba(0,0,0,.25);display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.mast nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.mast nav a{font-family:Anton;text-transform:uppercase;letter-spacing:.02em;font-size:17px;text-decoration:none;padding:6px 12px;min-height:40px;display:flex;align-items:center;transition:transform .15s}
+.mast nav a:nth-child(1){background:var(--pink)}.mast nav a:nth-child(2){background:var(--yel);color:var(--ink)}.mast nav a:nth-child(3){background:var(--paper);color:var(--ink)}
+.mast nav a:hover,.mast nav a:focus-visible{transform:rotate(-3deg) scale(1.06);outline:none}
+@media(max-width:600px){.mast{gap:8px;padding:8px 10px;flex-wrap:nowrap}.brand img{height:46px}.mast nav{gap:4px;flex-wrap:nowrap}.mast nav a{font-size:13px;padding:4px 7px;min-height:32px}}
+.brand{display:block;text-decoration:none;margin:-14px 0}.brand img{height:68px;width:auto}
+</style>
+<header class="mast blk">
+  <a class="brand" href="#capa" aria-label="FERNDSZ — topo"><img src="img/logo.gif" width="1110" height="520" alt="FERNDSZ"></a>
+  <nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(94vh,880px);display:grid;place-items:center;padding:70px max(4vw,16px) 90px;overflow:hidden;
+clip-path:polygon(0 0,100% 0,100% 95%,93% 97.5%,81% 95.5%,68% 98.5%,55% 96%,41% 99%,27% 96.5%,14% 98.8%,5% 96%,0 98%)}
+.stage{position:absolute;inset:0}
+.cut{position:absolute;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;filter:drop-shadow(5px 9px 6px rgba(0,0,0,.55));transform:rotate(var(--r,0deg));transition:filter .15s,scale .15s}
+.cut img{width:100%;height:auto;pointer-events:none}
+.cut:hover{scale:1.03}
+.cut.drag{cursor:grabbing;scale:1.07;filter:drop-shadow(10px 18px 10px rgba(0,0,0,.6))}
+.cut:focus-visible{outline:3px dashed var(--yel);outline-offset:6px}
+.hero-in{position:relative;z-index:500;display:grid;justify-items:center;gap:14px;width:100%;pointer-events:none}
+.strip{position:relative;width:min(100%,980px);margin:0;filter:drop-shadow(4px 8px 4px rgba(0,0,0,.5))}
+.strip img{width:100%;height:auto}
+.kick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:-30px}
+.kick span{font-family:"Special Elite";background:#fff;color:var(--ink);padding:6px 12px;font-size:15px;box-shadow:2px 3px 0 rgba(0,0,0,.45)}
+.kick span:nth-child(1){transform:rotate(2deg)}.kick span:nth-child(2){transform:rotate(-2deg);background:var(--yel)}.kick span:nth-child(3){transform:rotate(1deg);background:var(--pink);color:#fff}
+@media(max-width:700px){.hero{min-height:auto;padding:120px 12px 165px}.kick{margin-top:-14px;flex-wrap:nowrap;gap:5px}.kick span{font-size:min(11px,calc((100vw - 72px)/29));padding:4px 6px;white-space:nowrap}}
+</style>
+<section class="hero blk" id="capa">
+  <div class="stage" id="stage" aria-label="Colagem: arraste os recortes"></div>
+  <div class="hero-in">
+    <h1 class="strip"><img src="img/logo.gif" width="1110" height="520" alt="FERNDSZ"></h1>
+    <div class="kick"><span>Leonardo Fernandes</span><span>designer gráfico</span><span>São Paulo · BR</span></div>
+  </div>
+</section>
+
+<style>
+.band{padding:clamp(48px,7vw,110px) max(4vw,16px);position:relative}
+.sec-head{max-width:1240px;margin:0 auto clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 30px}
+.sec-head p{margin:0;max-width:40ch;font-family:"Special Elite";font-size:16px}
+.r1{background:var(--pink);color:#fff;font-family:Anton;transform:rotate(-4deg)}
+.r2{background:#fff;font-family:"Abril Fatface";transform:rotate(3deg)}
+.r3{background:var(--yel);font-family:"Rubik Mono One";font-size:clamp(30px,5.5vw,70px)!important;transform:rotate(-2deg)}
+.r4{background:var(--ink);color:var(--paper);font-family:"Special Elite";transform:rotate(5deg)}
+.r5{background:var(--red);color:#fff;font-family:"Abril Fatface";transform:rotate(-3deg)}
+.r6{background:var(--kraft);font-family:Anton;transform:rotate(2deg)}
+.r7{background:var(--blue);color:#fff;font-family:"Rubik Mono One";font-size:clamp(30px,5.5vw,70px)!important;transform:rotate(4deg)}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,3vw,40px) clamp(14px,2vw,28px)}
+.card{position:relative;text-decoration:none;display:block;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),z-index 0s}
+.card .ph{background:#fff;padding:10px 10px 12px;box-shadow:4px 8px 18px rgba(0,0,0,.22)}
+.card .ph img{width:100%;aspect-ratio:var(--ar,808/632);object-fit:cover;filter:saturate(1.02)}
+.card .lab{position:relative;display:inline-block;margin:-18px 0 0 14px;padding:8px 12px 7px;background:#151413 url(img/paper-black.jpg) center/600px auto;color:var(--paper);max-width:92%;z-index:2}
+.card .lab b{display:block;font-family:Anton;font-weight:400;font-size:clamp(19px,1.9vw,25px);line-height:1.08;text-transform:uppercase}
+.card .lab i{font-style:normal;font-family:"Special Elite";font-size:13px;opacity:.85}
+.card .no{position:absolute;top:-16px;right:-10px;z-index:4;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:"Rubik Mono One";font-size:15px;background:var(--yel);box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+.card:hover,.card:focus-visible{transform:rotate(0deg) scale(1.03)!important;z-index:10;outline:none}
+.card:focus-visible .ph{outline:4px solid var(--pink)}
+.card.alt .lab{background:var(--pink);color:#fff}.card.alt2 .lab{background:var(--yel);color:var(--ink)}
+.card.alt .no{background:#fff}.card.alt2 .no{background:var(--pink);color:#fff}
+.burst{position:absolute;left:-18px;top:-22px;z-index:5;width:92px;height:92px;display:grid;place-items:center;background:var(--red);color:#fff;font-family:Anton;font-size:20px;transform:rotate(-14deg);
+clip-path:polygon(50% 0,61% 18%,82% 8%,80% 30%,100% 35%,86% 52%,100% 68%,79% 72%,82% 93%,61% 83%,50% 100%,39% 83%,18% 93%,21% 72%,0 68%,14% 52%,0 35%,20% 30%,18% 8%,39% 18%)}
+.note{font-family:"Permanent Marker";color:var(--blue);font-size:22px;align-self:center;transform:rotate(-6deg);text-align:center;line-height:1.15}
+.c1{grid-column:1/5;transform:rotate(-3deg)}
+.c2{grid-column:5/13;transform:rotate(2deg);margin-top:60px}
+.c3{grid-column:1/7;transform:rotate(2.5deg)}
+.c4{grid-column:7/12;transform:rotate(-3deg);margin-top:40px}
+.c5{grid-column:2/6;transform:rotate(-2deg)}
+.c6{grid-column:6/13;transform:rotate(1.5deg);margin-top:50px}
+.c7{grid-column:1/7;transform:rotate(2deg)}
+.c8{grid-column:7/13;transform:rotate(-2.5deg);margin-top:70px}
+.c9{grid-column:1/7;transform:rotate(-1.5deg)}
+.c10{grid-column:7/13;transform:rotate(3deg);margin-top:50px}
+.c11{grid-column:3/11;transform:rotate(-1deg)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.grid>*{grid-column:1!important;margin-top:0!important}.grid .card:nth-child(odd){transform:rotate(-1.5deg)}.grid .card:nth-child(even){transform:rotate(1.5deg)}.note{display:none}.c1,.c5{width:82%;justify-self:center}}
+.more{max-width:1240px;margin:clamp(40px,5vw,70px) auto 0;text-align:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;background:#151413 url(img/paper-black.jpg) center/700px auto;color:var(--paper);font-family:Anton;font-size:20px;text-transform:uppercase;text-decoration:none;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--pink);transition:transform .15s}
+.btn:hover,.btn:focus-visible{transform:rotate(0) translate(-2px,-2px);outline:none;box-shadow:7px 7px 0 var(--yel)}
+</style>
+<section class="band" id="projetos">
+  <div class="sec-head">
+    <h2 class="cutt" aria-label="Projetos"><img src="img/l/P1.webp" alt="" style="--r:-6deg;--y:3px"><img src="img/l/R2.webp" alt="" style="--r:4deg;--y:-3px"><img src="img/l/O2.webp" alt="" style="--r:-3deg;--y:3px"><img src="img/l/J2.webp" alt="" style="--r:7deg;--y:-3px"><img src="img/l/E1.webp" alt="" style="--r:-4deg;--y:3px"><img src="img/l/T1.webp" alt="" style="--r:5deg;--y:-3px"><img src="img/l/O3.webp" alt="" style="--r:-7deg;--y:3px"><img src="img/l/S3.webp" alt="" style="--r:3deg;--y:-3px"></h2>
+    <p>Recortes dos trabalhos mais recentes — de zines e fotolivros a identidades, pôsteres e motion. Clica num recorte pra abrir o projeto.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><a class="btn" href="https://www.behance.net/ferndsz" target="_blank" rel="noopener">Ver tudo no Behance ↗</a></div>
+</section>
+
+<style>
+.about{clip-path:polygon(0 2%,8% 0,22% 2.5%,40% .5%,58% 2.5%,76% 0,92% 2%,100% .5%,100% 98%,86% 100%,70% 97.5%,52% 100%,34% 98%,16% 100%,0 98%)}
+.about .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:start;padding-block:30px}
+.pol{position:relative;background:#fff;padding:14px 14px 64px;transform:rotate(-4deg);box-shadow:6px 10px 24px rgba(0,0,0,.5);max-width:420px}
+.pol .ph{aspect-ratio:4/5;background:#ddd;overflow:hidden}.pol .ph img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(.95)}
+.pol .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:"Permanent Marker";color:var(--ink);font-size:22px}
+.pol .tape{top:-14px;left:50%;translate:-50% 0;rotate:-4deg}
+.about h2{margin:0 0 22px}
+.about .cutt img,.contact .cutt img{height:clamp(46px,6vw,84px)}
+.about .lede{font-family:"Abril Fatface";font-size:clamp(26px,3.2vw,40px);line-height:1.12;margin:0 0 24px;text-wrap:balance}
+.about .lede mark{background:var(--pink);color:#fff;padding:0 .12em}
+.about .body p{max-width:62ch;margin:0 0 14px;font-size:17px;opacity:.92}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.tags li{font-family:"Special Elite";background:var(--paper);color:var(--ink);padding:6px 12px;font-size:15px}
+.tags li:nth-child(3n+1){transform:rotate(-2deg);background:var(--yel)}.tags li:nth-child(3n+2){transform:rotate(2deg)}.tags li:nth-child(3n){transform:rotate(-1deg);background:var(--pink);color:#fff}
+.stamp{display:inline-block;margin-top:28px;border:3px solid var(--yel);color:var(--yel);padding:6px 14px;font-family:"Rubik Mono One";font-size:14px;transform:rotate(-3deg)}
+.sample{font-family:"Special Elite";font-size:13px;opacity:.6;margin-top:18px}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}.pol{margin:10px auto 0;width:min(80%,360px)}}
+</style>
+<section class="band about blk" id="sobre">
+  <div class="wrap">
+    <div class="pol"><span class="tape"></span><div class="ph"><img src="img/eu.jpg" alt="Leonardo Fernandes" width="320" height="400"></div><span class="cap">eu, o tal do Ferndsz</span></div>
+    <div>
+      <h2 class="cutt" aria-label="Sobre mim"><img src="img/l/S1.webp" alt="" style="--r:5deg;--y:3px"><img src="img/l/O1.webp" alt="" style="--r:-4deg;--y:-3px"><img src="img/l/B3.webp" alt="" style="--r:6deg;--y:3px"><img src="img/l/R4.webp" alt="" style="--r:-3deg;--y:-3px"><img src="img/l/E3.webp" alt="" style="--r:4deg;--y:3px"><span class="gap"></span><img src="img/l/M5.webp" alt="" style="--r:-5deg;--y:3px"><img src="img/l/I2.webp" alt="" style="--r:6deg;--y:-3px"><img src="img/l/M4.webp" alt="" style="--r:-2deg;--y:3px"></h2>
+      <div class="body">
+        <p>Sou o Leonardo Fernandes, o Ferndsz. Trabalho com identidade visual, editorial, pôsteres, campanhas e motion, sempre puxando pra textura, recorte e tipografia com personalidade.</p>
+        <p>Música é meu combustível: ela aparece nas zines da série Obsessão, nos pôsteres de festival e em quase tudo que eu faço.</p>
+      </div>
+      <ul class="tags"><li>identidade visual</li><li>editorial &amp; zines</li><li>pôsteres</li><li>key visual</li><li>motion design</li><li>direção de arte</li></ul>
+      <span class="stamp">DISPONÍVEL · FREELA &amp; FIXO</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,70px);align-items:center}
+.big{font-family:Anton;text-transform:uppercase;font-size:clamp(54px,9vw,132px);line-height:.9;margin:20px 0 0}
+.big em{font-style:normal;background:var(--yel);padding:0 .08em;display:inline-block;transform:rotate(-2deg)}
+.big s{text-decoration-color:var(--red);text-decoration-thickness:.09em}
+.mail{display:inline-block;margin-top:26px;font-family:"Special Elite";font-size:clamp(18px,2.2vw,26px);background:#fff;padding:10px 16px;box-shadow:4px 4px 0 var(--ink);transform:rotate(1deg);text-decoration:none;overflow-wrap:anywhere}
+.tix{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.tix a,.tix span.t{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:12px 20px;text-decoration:none;font-family:Anton;font-size:24px;text-transform:uppercase;
+background:var(--c,#fff);color:var(--f,var(--ink));box-shadow:3px 4px 0 rgba(0,0,0,.25);transition:transform .15s;
+-webkit-mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tix small{font-family:"Special Elite";font-size:13px;text-transform:none;opacity:.85}
+.tix li:nth-child(odd) :is(a,.t){transform:rotate(-1.5deg)}.tix li:nth-child(even) :is(a,.t){transform:rotate(1.5deg)}
+.tix a:hover,.tix a:focus-visible{transform:rotate(0) scale(1.03);outline:none}
+.tix a:focus-visible{box-shadow:0 0 0 4px var(--ink)}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-family:"Special Elite";font-size:14px}
+</style>
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2 class="cutt" aria-label="Contato"><img src="img/l/C3.webp" alt="" style="--r:-5deg;--y:3px"><img src="img/l/O4.webp" alt="" style="--r:6deg;--y:-3px"><img src="img/l/N1.webp" alt="" style="--r:-3deg;--y:3px"><img src="img/l/T4.webp" alt="" style="--r:4deg;--y:-3px"><img src="img/l/A3.webp" alt="" style="--r:-6deg;--y:3px"><img src="img/l/T2.webp" alt="" style="--r:5deg;--y:-3px"><img src="img/l/O2.webp" alt="" style="--r:-2deg;--y:3px"></h2>
+      <p class="big">Bora <em>criar</em> algo junto?</p>
+      <a class="mail" href="mailto:leonardolimafe@gmail.com">leonardolimafe@gmail.com</a>
+    </div>
+    <ul class="tix">
+      <li><a href="https://www.behance.net/ferndsz" target="_blank" rel="noopener" style="--c:var(--blue);--f:#fff">Behance <small>/ferndsz ↗</small></a></li>
+      <li><a href="https://www.instagram.com/_ferndsz/" target="_blank" rel="noopener" style="--c:var(--pink);--f:#fff">Instagram <small>@_ferndsz ↗</small></a></li>
+      <li><a href="https://www.linkedin.com/in/leonardo-de-lima-fernandes-551797281/" target="_blank" rel="noopener" style="--c:var(--yel)">LinkedIn <small>Leonardo Fernandes ↗</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(15,13,12,.72)}
+.modal.on{display:flex}
+.sheet{position:relative;width:min(1080px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#f0e1d6 url(img/paper-white.jpg) 0 0/700px auto;box-shadow:10px 16px 0 rgba(0,0,0,.35);transform:rotate(-.6deg);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sheet .pic{background:#151413;display:flex;align-items:center;justify-content:center;min-height:260px}
+.sheet .pic img,.sheet .pic video{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.sheet .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.sheet .tag{align-self:flex-start;font-family:"Special Elite";font-size:13px;background:var(--yel);padding:4px 10px;transform:rotate(-2deg)}
+.sheet h3{margin:0;font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,46px);line-height:1}
+.sheet h3 small{display:block;font-family:"Special Elite";text-transform:none;font-size:16px;margin-top:8px}
+.sheet .desc{margin:0;font-size:16px;line-height:1.6}
+.sheet .go{margin-top:auto;align-self:flex-start}
+.x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--pink);color:#fff;font:22px/1 Anton;cursor:pointer;box-shadow:2px 3px 0 rgba(0,0,0,.4)}
+.x:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sheet .tape{top:-12px;left:40%;rotate:3deg}
+@media(max-width:760px){.sheet{grid-template-columns:minmax(0,1fr);transform:none}.sheet .pic img,.sheet .pic video{max-height:50vh}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <span class="tape"></span>
+    <button class="x" type="button" id="mx" aria-label="Fechar">✕</button>
+    <div class="pic" id="mp"></div>
+    <div class="txt">
+      <span class="tag" id="mk"></span>
+      <h3 id="mt"></h3>
+      <p class="desc" id="md"></p>
+      <a class="btn go" id="mg" href="#" target="_blank" rel="noopener">Ver projeto completo ↗</a>
+    </div>
+  </div>
+</div>
+<footer class="blk"><span>© 2026 Leonardo Fernandes — FERNDSZ</span><span>feito com tesoura, cola e um pouco de código</span></footer>
+
+<script>
+{
+const P=[
+ {t:'Zine Obsessão vol. 2',s:'Músicas no tom da vida',k:'Editorial · Zine',y:'2026',i:'zine2',u:'256353363/Zine-Obsessao-vol-2-Musicas-no-tom-da-vida',new:1},
+ {t:'DISKO',s:'Manual de Marca',k:'Identidade visual',y:'2026',i:'disko',u:'254865021/DISKO-Manual-de-Marca'},
+ {t:'SportFolio',s:'2024 – 2026',k:'Esporte · Social media',y:'2026',i:'sport',u:'254189453/SportFolio-2024-2026'},
+ {t:'Fotolivro',s:'De uma Ponta a Outra',k:'Editorial · Fotolivro',y:'2026',i:'foto',u:'251608127/Fotolivro-De-uma-Ponta-a-Outra'},
+ {t:'Zine Obsessão vol. 1',s:'Amor Supremo',k:'Editorial · Zine',y:'2026',i:'zine1',u:'251606457/Zine-Obsessao-vol-1-Amor-Supremo'},
+ {t:'Festival de Pescados',s:'Supermercados Mambo',k:'Key visual · Campanha',y:'2026',i:'pescados',u:'244443357/Festival-de-Pescados-2026'},
+ {t:'Motion Folio',s:'2024',k:'Motion design',y:'2024',i:'motion',u:'216383085/Motion-Folio-2024'},
+ {t:'Posterfolio',s:'2024',k:'Pôsteres',y:'2024',i:'poster',u:'216371783/POSTERFOLIO-2024'},
+ {t:'PUC Priests',s:'Rebranding',k:'Identidade · eSports',y:'2025',i:'priests',u:'215123673/PUC-PRIESTS-Rebranding'},
+ {t:'Blood Meridian',s:'Capa de livro',k:'Editorial · Capa',y:'2025',i:'blood',u:'216113891/Book-cover-design-Blood-Meridian'},
+ {t:'Best of Blues and Rock',s:'Pôster de festival',k:'Pôster · Música',y:'2024',i:'blues',u:'203833583/Best-of-Blues-and-Rock-Festival-Poster'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar={zine1:'384/548',zine2:'384/548',foto:'627/491'};
+const tapes=[['-10px','18%','-6deg'],['-12px','62%','5deg'],['-10px','38%','-3deg']];
+const html=P.map((p,n)=>{
+ const tp=tapes[n%3], cls=['','alt','alt2'][n%3];
+ return `<div class="card c${n+1} ${cls}" data-n="${n}" role="button" tabindex="0" aria-label="${esc(p.t)}: ver detalhes" style="${ar[p.i]?`--ar:${ar[p.i]}`:''}">
+  <span class="tape" style="top:${tp[0]};left:${tp[1]};rotate:${tp[2]}"></span>
+  ${p.new?'<span class="burst">NOVO!</span>':''}
+  <span class="no">${String(n+1).padStart(2,'0')}</span>
+  <div class="ph"><img src="img/${esc(p.i)}.jpg" alt="${esc(p.t+' — '+p.s)}" loading="lazy"></div>
+  <span class="lab"><b>${esc(p.t)}</b><i>${esc(p.s)} · ${esc(p.k)} · ${esc(p.y)}</i></span>
+ </div>`}).join('');
+document.getElementById('grid').innerHTML=html;
+const DESC={"zine2": "Volume 2 da série Obsessão. Obsessão é uma série de zines que retratam diversos álbuns homônimos de diferentes gêneros musicais, transcrevendo-os para uma linguagem direta e profunda. A proposta é compartilhar conhecimentos e interpretações dessas obras-primas para que possam impactar ainda mais pessoas ao longo da história.", "disko": "Projeto desenvolvido para traduzir a essência, os valores e a estratégia da marca Disko em uma linguagem visual marcante e funcional, por meio de um manual de marca — dos conceitos iniciais às aplicações, elementos, paleta de cores, tipografia e sistema gráfico, criando uma conexão autêntica com o público e um posicionamento forte no mercado.", "sport": "Seleção de peças esportivas criadas entre 2024 e 2026: pôsteres e artes de futebol, basquete e UFC, com muita textura, recorte e tipografia expressiva.", "foto": "Onde os caminhos se entrelaçam, criando vínculos e se estendendo no tapete da vida de cada integrante, cada fio. Fotolivro feito em grupo, com publicação completa e produção audiovisual.", "zine1": "Volume 1 da série Obsessão, dedicado a A Love Supreme, de John Coltrane. Obsessão é uma série de zines que retratam diversos álbuns homônimos de diferentes gêneros musicais, transcrevendo-os para uma linguagem direta e profunda. A proposta é compartilhar conhecimentos e interpretações dessas obras-primas para que possam impactar ainda mais pessoas ao longo da história.", "pescados": "KV para a campanha de pescados do Supermercados Mambo. O desafio foi criar uma identidade que transmitisse o frescor e a qualidade premium da marca, garantindo o desdobramento fluido para diferentes peças de PDV e digital.", "motion": "Compilado dos trabalhos de motion design feitos ao longo de 2024: animações para redes sociais, reels e vídeos, criados no After Effects e no Premiere.", "poster": "Coleção dos pôsteres criados ao longo de 2024, explorando colagem, ilustração digital e estética de rua.", "priests": "A PUC Priests foi fundada em 2017 com o objetivo de unir todos os cursos da PUC-SP na cena dos e-sports universitários, que cresce cada vez mais. Hoje tem 6 modalidades competitivas, entre elas League of Legends, CS2, Valorant e Rainbow Six Siege. O projeto foi o rebranding da marca e das redes.", "blood": "Depois de ler Meridiano de Sangue, percebi que as capas das edições existentes não transmitiam exatamente a ideia do livro. Então decidi me desafiar e criar uma capa alternativa para esse grande clássico da literatura americana.", "blues": "Em 22 de junho de 2024, o festival Best of Blues and Rock voltou ao Parque Ibirapuera com shows como Zakk Sabbath, Joe Bonamassa, Eric Gales e CPM 22. Inspirado pelos shows, criei três pôsteres com estética de colagem, como estudo desse estilo com o qual me identifico tanto."};
+const VID=new Set(['zine2','zine1','disko','sport']);const M=document.getElementById('modal');let lastFocus=null;
+function openP(n){const p=P[n];lastFocus=document.activeElement;
+ const mp=document.getElementById('mp');mp.textContent='';
+ if(VID.has(p.i)){const v=document.createElement('video');v.src=`img/m-${p.i}.mp4`;v.poster=`img/m-${p.i}.jpg`;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-label',p.t+' — '+p.s);mp.appendChild(v);v.play().catch(()=>{});}
+ else{const im=document.createElement('img');im.src=`img/m-${p.i}.jpg`;im.alt=p.t+' — '+p.s;mp.appendChild(im);}
+ document.getElementById('mk').textContent=p.k+' · '+p.y;
+ const h=document.getElementById('mt');h.textContent=p.t;const sm=document.createElement('small');sm.textContent=p.s;h.appendChild(sm);
+ document.getElementById('md').textContent=DESC[p.i]||'';
+ document.getElementById('mg').href='https://www.behance.net/gallery/'+p.u;
+ M.classList.add('on');document.body.style.overflow='hidden';document.getElementById('mx').focus();}
+function closeP(){M.classList.remove('on');document.getElementById('mp').textContent='';document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+const G=document.getElementById('grid');
+G.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;e.preventDefault();openP(+c.dataset.n);});
+G.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(!c||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();openP(+c.dataset.n);});
+document.getElementById('mx').addEventListener('click',closeP);
+M.addEventListener('click',e=>{if(e.target===M)closeP();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))closeP();});
+
+
+/* colagem arrastável da capa — desktop: x/y em % do palco; celular: x e y em % da largura */
+const DEF=[
+ {id:'baby',x:1,y:3,w:25,r:-7},
+ {id:'buddha',x:5,y:50,w:15,r:6},
+ {id:'dragon',x:67,y:1,w:24,r:5},
+ {id:'dog',x:78,y:47,w:17,r:-4},
+ {id:'eye1',x:33,y:5,w:10,r:0},
+ {id:'eye2',x:57,y:67,w:9,r:15},
+ {id:'eye3',x:22,y:66,w:10,r:-10},
+ {id:'eye4',x:51,y:2,w:8,r:20}
+];
+const MOB={baby:[-1,1],buddha:[-4,83.5],dragon:[63.5,10.7],dog:[73,83],eye1:[40.5,17.4],eye2:[44.4,94],eye3:[22.2,92.6],eye4:[51.8,-2.2]};
+const stage=document.getElementById('stage');
+const mob=()=>stage.clientWidth<700;
+let lay,mode,zTop=10;
+function reset(){mode=mob();lay=DEF.map(o=>mode?{...o,x:MOB[o.id][0],y:MOB[o.id][1]}:{...o});}
+function place(el,o){
+ const W=stage.clientWidth;
+ el.style.left=o.x+'%';el.style.top=mode?(o.y*W/100)+'px':o.y+'%';
+ el.style.width=(mode?Math.min(o.w*1.7,60):o.w)+'%';el.style.setProperty('--r',o.r+'deg');
+}
+function build(){
+ stage.innerHTML='';
+ lay.forEach((o,i)=>{
+  const el=document.createElement('div');
+  el.className='cut';el.tabIndex=0;el.style.zIndex=i+1;
+  el.setAttribute('role','img');el.setAttribute('aria-label','recorte de colagem');
+  const im=document.createElement('img');im.src=`img/cut-${o.id}.webp`;im.alt='';im.draggable=false;
+  el.appendChild(im);place(el,o);stage.appendChild(el);
+  el.addEventListener('pointerdown',ev=>{
+   ev.preventDefault();el.setPointerCapture(ev.pointerId);el.classList.add('drag');el.style.zIndex=++zTop;
+   const R=stage.getBoundingClientRect(),sx=ev.clientX,sy=ev.clientY,ox=o.x,oy=o.y,ys=mode?R.width:R.height;
+   const mv=e=>{o.x=Math.max(-10,Math.min(98,ox+(e.clientX-sx)/R.width*100));o.y=Math.max(-10,Math.min(mode?R.height/R.width*100:95,oy+(e.clientY-sy)/ys*100));place(el,o)};
+   const up=()=>{el.classList.remove('drag');el.removeEventListener('pointermove',mv)};
+   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up,{once:true});el.addEventListener('pointercancel',up,{once:true});
+  });
+  el.addEventListener('keydown',e=>{
+   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+   if(d){e.preventDefault();o.x+=d[0];o.y+=d[1];place(el,o)}
+   if(e.key==='r'||e.key==='R'){o.r+=e.shiftKey?-5:5;place(el,o)}
+  });
+ });
+}
+reset();build();
+addEventListener('resize',()=>{if(mob()!==mode){reset();build()}else stage.querySelectorAll('.cut').forEach((el,i)=>place(el,lay[i]))});
+}
+</script>
+</body>
+</html>
