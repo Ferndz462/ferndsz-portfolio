@@ -189,34 +189,57 @@ footer{padding:22px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;just
 </section>
 
 <style>
-.modal{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(15,13,12,.72)}
-.modal.on{display:flex}
-.sheet{position:relative;width:min(1080px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#f0e1d6 url(img/paper-white.jpg) 0 0/700px auto;box-shadow:10px 16px 0 rgba(0,0,0,.35);transform:rotate(-.6deg);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.sheet .pic{background:#151413;display:flex;align-items:center;justify-content:center;min-height:260px}
-.sheet .pic img,.sheet .pic video{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
-.sheet .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px}
-.sheet .tag{align-self:flex-start;font-family:"Special Elite";font-size:13px;background:var(--yel);padding:4px 10px;transform:rotate(-2deg)}
-.sheet h3{margin:0;font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,46px);line-height:1}
-.sheet h3 small{display:block;font-family:"Special Elite";text-transform:none;font-size:16px;margin-top:8px}
-.sheet .desc{margin:0;font-size:16px;line-height:1.6}
-.sheet .go{margin-top:auto;align-self:flex-start}
-.x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--pink);color:#fff;font:22px/1 Anton;cursor:pointer;box-shadow:2px 3px 0 rgba(0,0,0,.4)}
-.x:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.sheet .tape{top:-12px;left:40%;rotate:3deg}
-@media(max-width:760px){.sheet{grid-template-columns:minmax(0,1fr);transform:none}.sheet .pic img,.sheet .pic video{max-height:50vh}}
+.pv{position:fixed;inset:0;z-index:800;overflow-y:auto;overscroll-behavior:contain;background:#f0e1d6 url(img/paper-white.jpg) 0 0/900px auto repeat;display:none}
+.pv.on{display:block}
+.pv-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px max(4vw,12px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pv-bar .brand img{height:56px}
+.pv-bar .sp{flex:1}
+.pbtn{font-family:Anton;text-transform:uppercase;font-size:16px;letter-spacing:.02em;border:0;cursor:pointer;padding:6px 12px;min-height:40px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--paper);color:var(--ink);box-shadow:2px 3px 0 rgba(0,0,0,.4);transition:transform .15s}
+.pbtn.pk{background:var(--pink);color:#fff}.pbtn.yl{background:var(--yel)}
+.pbtn:hover,.pbtn:focus-visible{transform:rotate(-2deg) scale(1.05);outline:none}
+.pv-head{padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(60px,7vw,100px);clip-path:polygon(0 0,100% 0,100% 94%,88% 97%,72% 94.5%,55% 98%,38% 95%,20% 98.5%,6% 95%,0 97%)}
+.pv-head .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:end}
+.pv-no{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--yel);color:var(--ink);font-family:"Rubik Mono One";font-size:16px;transform:rotate(-8deg);margin-bottom:14px}
+.pv-head h2{margin:0;font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(44px,7vw,96px);line-height:.92;text-wrap:balance}
+.pv-head .sub{font-family:"Special Elite";font-size:clamp(16px,1.6vw,20px);margin:12px 0 18px;opacity:.9}
+.pv-tags{display:flex;flex-wrap:wrap;gap:8px}
+.pv-tags span{font-family:"Special Elite";font-size:14px;padding:5px 10px;background:var(--paper);color:var(--ink)}
+.pv-tags span:nth-child(2){background:var(--pink);color:#fff;transform:rotate(2deg)}.pv-tags span:nth-child(3){background:var(--yel);transform:rotate(-2deg)}
+.pv-intro p{margin:0 0 12px;font-size:16.5px;line-height:1.62;opacity:.94}
+.pv-intro .cred{font-family:"Special Elite";font-size:14px;opacity:.75}
+.pv-body{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,14px) 40px;display:grid;gap:clamp(22px,3.4vw,44px)}
+.pv-fig{position:relative;margin:0;background:#fff;padding:clamp(6px,.9vw,12px);box-shadow:4px 8px 18px rgba(0,0,0,.2)}
+.pv-fig:nth-child(odd){transform:rotate(-.5deg)}.pv-fig:nth-child(even){transform:rotate(.45deg)}
+.pv-fig img,.pv-fig video{display:block;width:100%;height:auto;background:#ddd}
+.pv-fig .tape{top:-13px;left:46%;width:96px}
+.pv-row{display:grid;gap:clamp(12px,2vw,26px);align-items:start}
+.pv-row .pv-fig{transform:none}
+.pv-vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(12px,2vw,24px);align-items:start}
+.pv-vid{position:relative;background:#111;box-shadow:4px 8px 18px rgba(0,0,0,.25);border:clamp(6px,.9vw,10px) solid #fff}
+.pv-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pv-end{max-width:1100px;margin:0 auto;padding:10px max(4vw,14px) 80px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.pv-next{display:block;text-decoration:none;color:inherit;cursor:pointer;background:none;border:0;text-align:left;padding:0}
+.pv-next small{display:block;font-family:"Special Elite";font-size:14px}
+.pv-next b{display:inline-block;font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(28px,4vw,48px);line-height:1;background:var(--ink);color:var(--paper);padding:8px 14px;transform:rotate(-1.5deg);box-shadow:5px 5px 0 var(--pink);transition:transform .15s}
+.pv-next:hover b,.pv-next:focus-visible b{transform:rotate(0) translate(-2px,-2px)}
+.pv-note{font-family:"Special Elite";font-size:15px;background:var(--yel);padding:10px 14px;transform:rotate(-.6deg)}
+@media(max-width:760px){.pv-head .in{grid-template-columns:minmax(0,1fr)}.pv-bar .brand img{height:42px}.pbtn{font-size:13px;padding:4px 8px;min-height:34px}.pv-row{grid-template-columns:minmax(0,1fr)!important}}
 </style>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="sheet">
-    <span class="tape"></span>
-    <button class="x" type="button" id="mx" aria-label="Fechar">✕</button>
-    <div class="pic" id="mp"></div>
-    <div class="txt">
-      <span class="tag" id="mk"></span>
-      <h3 id="mt"></h3>
-      <p class="desc" id="md"></p>
-      <a class="btn go" id="mg" href="#" target="_blank" rel="noopener">Ver projeto completo ↗</a>
-    </div>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvt">
+  <div class="pv-bar blk">
+    <button class="brand pbtn" type="button" id="pvlogo" style="background:none;box-shadow:none;padding:0" aria-label="Voltar ao início"><img src="img/logo.gif" width="1110" height="520" alt="FERNDSZ"></button>
+    <span class="sp"></span>
+    <button class="pbtn" type="button" id="pvback">← Voltar</button>
+    <a class="pbtn pk" id="pvbe" href="#" target="_blank" rel="noopener">Behance ↗</a>
   </div>
+  <header class="pv-head blk">
+    <div class="in">
+      <div><span class="pv-no" id="pvn"></span><h2 id="pvt"></h2><p class="sub" id="pvs"></p><div class="pv-tags" id="pvk"></div></div>
+      <div class="pv-intro" id="pvi"></div>
+    </div>
+  </header>
+  <div class="pv-body" id="pvb"></div>
+  <div class="pv-end"><button class="pbtn" type="button" id="pvback2">← Voltar pros projetos</button><button class="pv-next" type="button" id="pvnext"><small>próximo projeto →</small><b id="pvnt"></b></button></div>
 </div>
 <footer class="blk"><span>© 2026 Leonardo Fernandes — FERNDSZ</span><span>feito com tesoura, cola e um pouco de código</span></footer>
 
@@ -249,23 +272,44 @@ const html=P.map((p,n)=>{
  </div>`}).join('');
 document.getElementById('grid').innerHTML=html;
 const DESC={"zine2": "Volume 2 da série Obsessão. Obsessão é uma série de zines que retratam diversos álbuns homônimos de diferentes gêneros musicais, transcrevendo-os para uma linguagem direta e profunda. A proposta é compartilhar conhecimentos e interpretações dessas obras-primas para que possam impactar ainda mais pessoas ao longo da história.", "disko": "Projeto desenvolvido para traduzir a essência, os valores e a estratégia da marca Disko em uma linguagem visual marcante e funcional, por meio de um manual de marca — dos conceitos iniciais às aplicações, elementos, paleta de cores, tipografia e sistema gráfico, criando uma conexão autêntica com o público e um posicionamento forte no mercado.", "sport": "Seleção de peças esportivas criadas entre 2024 e 2026: pôsteres e artes de futebol, basquete e UFC, com muita textura, recorte e tipografia expressiva.", "foto": "Onde os caminhos se entrelaçam, criando vínculos e se estendendo no tapete da vida de cada integrante, cada fio. Fotolivro feito em grupo, com publicação completa e produção audiovisual.", "zine1": "Volume 1 da série Obsessão, dedicado a A Love Supreme, de John Coltrane. Obsessão é uma série de zines que retratam diversos álbuns homônimos de diferentes gêneros musicais, transcrevendo-os para uma linguagem direta e profunda. A proposta é compartilhar conhecimentos e interpretações dessas obras-primas para que possam impactar ainda mais pessoas ao longo da história.", "pescados": "KV para a campanha de pescados do Supermercados Mambo. O desafio foi criar uma identidade que transmitisse o frescor e a qualidade premium da marca, garantindo o desdobramento fluido para diferentes peças de PDV e digital.", "motion": "Compilado dos trabalhos de motion design feitos ao longo de 2024: animações para redes sociais, reels e vídeos, criados no After Effects e no Premiere.", "poster": "Coleção dos pôsteres criados ao longo de 2024, explorando colagem, ilustração digital e estética de rua.", "priests": "A PUC Priests foi fundada em 2017 com o objetivo de unir todos os cursos da PUC-SP na cena dos e-sports universitários, que cresce cada vez mais. Hoje tem 6 modalidades competitivas, entre elas League of Legends, CS2, Valorant e Rainbow Six Siege. O projeto foi o rebranding da marca e das redes.", "blood": "Depois de ler Meridiano de Sangue, percebi que as capas das edições existentes não transmitiam exatamente a ideia do livro. Então decidi me desafiar e criar uma capa alternativa para esse grande clássico da literatura americana.", "blues": "Em 22 de junho de 2024, o festival Best of Blues and Rock voltou ao Parque Ibirapuera com shows como Zakk Sabbath, Joe Bonamassa, Eric Gales e CPM 22. Inspirado pelos shows, criei três pôsteres com estética de colagem, como estudo desse estilo com o qual me identifico tanto."};
-const VID=new Set(['zine2','zine1','disko','sport']);const M=document.getElementById('modal');let lastFocus=null;
-function openP(n){const p=P[n];lastFocus=document.activeElement;
- const mp=document.getElementById('mp');mp.textContent='';
- if(VID.has(p.i)){const v=document.createElement('video');v.src=`img/m-${p.i}.mp4`;v.poster=`img/m-${p.i}.jpg`;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-label',p.t+' — '+p.s);mp.appendChild(v);v.play().catch(()=>{});}
- else{const im=document.createElement('img');im.src=`img/m-${p.i}.jpg`;im.alt=p.t+' — '+p.s;mp.appendChild(im);}
- document.getElementById('mk').textContent=p.k+' · '+p.y;
- const h=document.getElementById('mt');h.textContent=p.t;const sm=document.createElement('small');sm.textContent=p.s;h.appendChild(sm);
- document.getElementById('md').textContent=DESC[p.i]||'';
- document.getElementById('mg').href='https://www.behance.net/gallery/'+p.u;
- M.classList.add('on');document.body.style.overflow='hidden';document.getElementById('mx').focus();}
-function closeP(){M.classList.remove('on');document.getElementById('mp').textContent='';document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+const BL={"disko": [{"t": "i", "f": "img/p/disko/01.jpg", "w": 1200, "h": 771, "v": "img/p/disko/01.mp4"}, {"t": "i", "f": "img/p/disko/03.jpg", "w": 1400, "h": 990}, {"t": "r", "items": [{"t": "i", "f": "img/p/disko/43.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/disko/44.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/disko/45.jpg", "w": 600, "h": 750}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/disko/46.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/disko/47.jpg", "w": 600, "h": 750}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/disko/48.jpg", "w": 1400, "h": 934}, {"t": "i", "f": "img/p/disko/49.jpg", "w": 1400, "h": 933}, {"t": "i", "f": "img/p/disko/50.jpg", "w": 1400, "h": 933}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/disko/39.jpg", "w": 1400, "h": 1050}, {"t": "i", "f": "img/p/disko/40.jpg", "w": 1400, "h": 1867}]}, {"t": "i", "f": "img/p/disko/51.jpg", "w": 1200, "h": 771, "v": "img/p/disko/51.mp4"}], "pescados": [{"t": "i", "f": "img/p/pescados/01.jpg", "w": 1400, "h": 874}, {"t": "r", "items": [{"t": "i", "f": "img/p/pescados/02.jpg", "w": 1080, "h": 1080}, {"t": "i", "f": "img/p/pescados/03.jpg", "w": 1080, "h": 1080}, {"t": "i", "f": "img/p/pescados/04.jpg", "w": 1080, "h": 1080}]}], "motion": [{"t": "i", "f": "img/p/motion/01.jpg", "w": 1400, "h": 1911}, {"t": "vg", "items": [{"t": "v", "src": "https://www-ccv.adobe.io/v1/player/ccv/TuRgkTAZ_PV/embed?api_key=behance1&bgcolor=%23191919", "ratio": 177.78}, {"t": "v", "src": "https://www-ccv.adobe.io/v1/player/ccv/CsSU4F5p4_d/embed?api_key=behance1&bgcolor=%23191919", "ratio": 177.78}, {"t": "v", "src": "https://www-ccv.adobe.io/v1/player/ccv/M2XhsCjBIM9/embed?api_key=behance1&bgcolor=%23191919", "ratio": 177.78}, {"t": "v", "src": "https://www-ccv.adobe.io/v1/player/ccv/HraymGb7KLn/embed?api_key=behance1&bgcolor=%23191919", "ratio": 177.78}, {"t": "v", "src": "https://www-ccv.adobe.io/v1/player/ccv/NV6sPTQRGdU/embed?api_key=behance1&bgcolor=%23191919", "ratio": 177.78}, {"t": "v", "src": "https://www-ccv.adobe.io/v1/player/ccv/Acqvw2xoTY4/embed?api_key=behance1&bgcolor=%23191919", "ratio": 177.78}, {"t": "v", "src": "https://www-ccv.adobe.io/v1/player/ccv/K5wJXTNK3Ux/embed?api_key=behance1&bgcolor=%23191919", "ratio": 80.0}]}, {"t": "i", "f": "img/p/motion/02.jpg", "w": 1400, "h": 771}], "poster": [{"t": "i", "f": "img/p/poster/01.jpg", "w": 1400, "h": 1911}, {"t": "r", "items": [{"t": "i", "f": "img/p/poster/02.jpg", "w": 1240, "h": 1754}, {"t": "i", "f": "img/p/poster/03.jpg", "w": 1400, "h": 1980}, {"t": "i", "f": "img/p/poster/04.jpg", "w": 1240, "h": 1754}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/poster/05.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/poster/06.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/poster/07.jpg", "w": 600, "h": 750}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/poster/08.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/poster/09.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/poster/10.jpg", "w": 600, "h": 750}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/poster/11.jpg", "w": 1400, "h": 1867}, {"t": "i", "f": "img/p/poster/12.jpg", "w": 1400, "h": 1980}]}, {"t": "i", "f": "img/p/poster/13.jpg", "w": 1400, "h": 771}], "priests": [{"t": "i", "f": "img/p/priests/01.jpg", "w": 1400, "h": 3993}, {"t": "i", "f": "img/p/priests/02.jpg", "w": 1400, "h": 700}, {"t": "r", "items": [{"t": "i", "f": "img/p/priests/03.jpg", "w": 1400, "h": 1750}, {"t": "i", "f": "img/p/priests/04.jpg", "w": 1400, "h": 1750}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/priests/05.jpg", "w": 1400, "h": 1750}, {"t": "i", "f": "img/p/priests/06.jpg", "w": 1400, "h": 1750}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/priests/07.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/priests/08.jpg", "w": 1400, "h": 1750}]}, {"t": "i", "f": "img/p/priests/09.jpg", "w": 1400, "h": 933}], "sport": [{"t": "i", "f": "img/p/sport/01.jpg", "w": 1400, "h": 700}, {"t": "r", "items": [{"t": "i", "f": "img/p/sport/02.jpg", "w": 1240, "h": 1754}, {"t": "i", "f": "img/p/sport/03.jpg", "w": 1240, "h": 1754}, {"t": "i", "f": "img/p/sport/04.jpg", "w": 1240, "h": 1754}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/sport/05.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/sport/06.jpg", "w": 1240, "h": 1754}, {"t": "i", "f": "img/p/sport/07.jpg", "w": 600, "h": 750}]}, {"t": "r", "items": [{"t": "i", "f": "img/p/sport/08.jpg", "w": 600, "h": 750}, {"t": "i", "f": "img/p/sport/09.jpg", "w": 600, "h": 750}]}], "zine1": [{"t": "i", "f": "img/p/zine1/01.jpg", "w": 1200, "h": 860, "v": "img/p/zine1/01.mp4"}, {"t": "i", "f": "img/p/zine1/02.jpg", "w": 1400, "h": 177}, {"t": "i", "f": "img/p/zine1/03.jpg", "w": 1400, "h": 1003}, {"t": "i", "f": "img/p/zine1/04.jpg", "w": 1400, "h": 1003}, {"t": "i", "f": "img/p/zine1/05.jpg", "w": 1400, "h": 1003}, {"t": "i", "f": "img/p/zine1/06.jpg", "w": 1400, "h": 1003}, {"t": "i", "f": "img/p/zine1/07.jpg", "w": 1400, "h": 1003}], "zine2": [{"t": "i", "f": "img/p/zine2/01.jpg", "w": 1200, "h": 860, "v": "img/p/zine2/01.mp4"}, {"t": "i", "f": "img/p/zine2/02.jpg", "w": 1400, "h": 177}, {"t": "i", "f": "img/p/zine2/03.jpg", "w": 1400, "h": 1003}, {"t": "i", "f": "img/p/zine2/04.jpg", "w": 1400, "h": 1003}, {"t": "i", "f": "img/p/zine2/05.jpg", "w": 1400, "h": 1003}, {"t": "i", "f": "img/p/zine2/06.jpg", "w": 1400, "h": 1003}, {"t": "i", "f": "img/p/zine2/07.jpg", "w": 1400, "h": 1003}]};
+const INTRO={"zine1": ["Volume 1 da série Obsessão, dedicado a <i>A Love Supreme</i>, de John Coltrane.", "Obsessão é uma série de zines que retratam diversos álbuns homônimos de diferentes gêneros musicais, transcrevendo-os para uma linguagem direta e profunda. A proposta principal é compartilhar conhecimentos e interpretações dessas obras-primas para que possam impactar ainda mais pessoas ao longo da história."], "zine2": ["Volume 2 da série Obsessão: <i>Músicas no tom da vida</i>, sobre Stevie Wonder.", "Obsessão é uma série de zines que retratam diversos álbuns homônimos de diferentes gêneros musicais, transcrevendo-os para uma linguagem direta e profunda. A proposta principal é compartilhar conhecimentos e interpretações dessas obras-primas para que possam impactar ainda mais pessoas ao longo da história."], "disko": ["A DISKO nasce para quem sente falta do verdadeiro chocolate. Num cenário em que a qualidade do chocolate vem diminuindo no Brasil, a marca mantém o compromisso com o sabor autêntico, valorizando a pureza do cacau.", "O formato circular é mais do que estética: é um convite ao compartilhamento e à resenha. A DISKO foi feita pra ser aberta, quebrada e dividida, e fala de igual pra igual com um público de 18 a 30 anos que ama música, arte e a vida noturna, como uma boa conversa entre amigos no meio do rolê.", "O projeto foi o manual de marca completo: conceito, logotipo, cores, tipografia, comunicação visual, pôsteres, stand e aplicações."], "pescados": ["Recentemente, tive o prazer de desenvolver o KV para a campanha de pescados do Supermercados Mambo. O desafio foi criar uma identidade que transmitisse o frescor e a qualidade premium da marca, garantindo o desdobramento fluido para diferentes peças de PDV e digital."], "priests": ["A PUC Priests foi fundada em 2017 com o objetivo de unificar todos os cursos da PUC-SP para entrar na cena dos e-sports universitários, que cresce cada vez mais de ano em ano. Atualmente possui 6 modalidades competitivas de e-sports, entre elas League of Legends, CS2, Valorant e Rainbow Six Siege.", "O projeto foi o rebranding da marca: novo logotipo, paleta, tipografia e as peças para redes sociais."]};
+const CRED={"disko": "Projeto em grupo com Giovana de Oliveira Baptista, Julia Campos Josino e Marcelo Caetano Filho.", "foto": "Projeto em grupo com Bárbara Castellar Faleiro, Julia Campos e Marcelo Caetano Filho."};
+const VID=new Set(['zine2','zine1','disko','sport']);
+const PV=document.getElementById('pv'),PB=document.getElementById('pvb');let cur=-1,homeY=0;
+const el=(t,c,a)=>{const e=document.createElement(t);if(c)e.className=c;if(a)for(const k in a)e.setAttribute(k,a[k]);return e};
+function fig(it,tape){const f=el('figure','pv-fig');if(tape)f.appendChild(el('span','tape'));
+ if(it.v){const v=el('video','',{muted:'',loop:'',autoplay:'',playsinline:'',preload:'metadata',poster:it.f,width:it.w,height:it.h});v.muted=true;v.src=it.v;f.appendChild(v);}
+ else f.appendChild(el('img','',{src:it.f,alt:'',loading:'lazy',decoding:'async',width:it.w,height:it.h}));return f;}
+function render(n){const p=P[n];cur=n;
+ document.getElementById('pvn').textContent=String(n+1).padStart(2,'0');
+ document.getElementById('pvt').textContent=p.t;document.getElementById('pvs').textContent=p.s;
+ const k=document.getElementById('pvk');k.textContent='';[...p.k.split(' · '),p.y].forEach(x=>{const s=el('span');s.textContent=x;k.appendChild(s)});
+ const I=document.getElementById('pvi');I.textContent='';
+ (INTRO[p.i]||[DESC[p.i]||'']).forEach(t=>{const q=el('p');q.innerHTML=t;I.appendChild(q)});
+ if(CRED[p.i]){const q=el('p','cred');q.textContent=CRED[p.i];I.appendChild(q)}
+ const be='https://www.behance.net/gallery/'+p.u;document.getElementById('pvbe').href=be;
+ PB.textContent='';const bl=BL[p.i];
+ if(!bl){ // ainda sem as imagens completas
+  const it=VID.has(p.i)?{f:`img/m-${p.i}.jpg`,v:`img/m-${p.i}.mp4`}:{f:`img/m-${p.i}.jpg`};PB.appendChild(fig(it,true));
+  const a=el('a','btn',{href:be,target:'_blank',rel:'noopener'});a.textContent='Ver projeto completo no Behance ↗';a.style.justifySelf='center';PB.appendChild(a);
+ } else bl.forEach((b,j)=>{
+  if(b.t==='i')PB.appendChild(fig(b,j%3===1));
+  else if(b.t==='r'){const r=el('div','pv-row');r.style.gridTemplateColumns=b.items.map(x=>`minmax(0,${(x.w/x.h).toFixed(3)}fr)`).join(' ');b.items.forEach(x=>r.appendChild(fig(x)));PB.appendChild(r);}
+  else if(b.t==='vg'){const g=el('div','pv-vg');b.items.forEach(v=>{const w=el('div','pv-vid');w.style.paddingBottom=v.ratio+'%';w.appendChild(el('iframe','',{src:v.src,loading:'lazy',allow:'autoplay; fullscreen',allowfullscreen:'',title:'vídeo do projeto'}));g.appendChild(w)});PB.appendChild(g);}
+ });
+ const nx=P[(n+1)%P.length];document.getElementById('pvnt').textContent=nx.t;
+ PV.scrollTop=0;}
+function openP(n){if(!PV.classList.contains('on'))homeY=scrollY;render(n);PV.classList.add('on');document.body.style.overflow='hidden';if(location.hash!=='#projeto-'+P[n].i)history.pushState(null,'','#projeto-'+P[n].i);document.getElementById('pvback').focus({preventScroll:true});}
+function closeP(push){PV.classList.remove('on');PB.textContent='';document.body.style.overflow='';if(push!==false&&location.hash.startsWith('#projeto-'))history.pushState(null,'','#projetos');scrollTo(0,homeY);const c=document.querySelector(`.card[data-n="${cur}"]`);if(c)c.focus({preventScroll:true});}
+function route(){const m=location.hash.match(/^#projeto-([a-z0-9]+)$/);const n=m?P.findIndex(p=>p.i===m[1]):-1;if(n>=0)openP(n);else if(PV.classList.contains('on'))closeP(false);}
 const G=document.getElementById('grid');
 G.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;e.preventDefault();openP(+c.dataset.n);});
 G.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(!c||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();openP(+c.dataset.n);});
-document.getElementById('mx').addEventListener('click',closeP);
-M.addEventListener('click',e=>{if(e.target===M)closeP();});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))closeP();});
+['pvback','pvback2','pvlogo'].forEach(id=>document.getElementById(id).addEventListener('click',()=>closeP()));
+document.getElementById('pvnext').addEventListener('click',()=>openP((cur+1)%P.length));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&PV.classList.contains('on'))closeP();});
+addEventListener('popstate',route);addEventListener('hashchange',route);route();
 
 
 /* colagem arrastável da capa — desktop: x/y em % do palco; celular: x e y em % da largura */
