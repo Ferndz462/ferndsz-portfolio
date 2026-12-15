@@ -139,6 +139,21 @@ clip-path:polygon(50% 0,61% 18%,82% 8%,80% 30%,100% 35%,86% 52%,100% 68%,79% 72%
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
 .tags li{font-family:"Special Elite";background:var(--paper);color:var(--ink);padding:6px 12px;font-size:15px}
 .tags li:nth-child(3n+1){transform:rotate(-2deg);background:var(--yel)}.tags li:nth-child(3n+2){transform:rotate(2deg)}.tags li:nth-child(3n){transform:rotate(-1deg);background:var(--pink);color:#fff}
+.exp{margin:30px 0 0;padding:0;list-style:none;border-top:2px dashed rgba(243,239,230,.35)}
+.exp li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:2px dashed rgba(243,239,230,.35)}
+.exp .yr{font-family:"Special Elite";font-size:15px;color:var(--yel);white-space:nowrap}
+.exp b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);line-height:1.05}
+.exp-t{font-family:"Special Elite";font-size:14px;margin:34px 0 0;display:inline-block;background:var(--pink);color:#fff;padding:4px 10px;transform:rotate(-2deg)}
+.marcas{max-width:1240px;margin:clamp(40px,6vw,80px) auto 10px}
+.marcas h3{margin:0 0 22px;display:inline-block;font-family:"Special Elite";font-weight:400;font-size:15px;background:var(--yel);color:var(--ink);padding:5px 12px;transform:rotate(-2deg)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px) clamp(14px,2.2vw,28px);padding:0;margin:0;list-style:none}
+.mgrid{align-items:center}
+.mgrid li{--h:clamp(78px,8.5vw,112px);display:flex;align-items:center;justify-content:center;height:var(--h)}
+.mgrid img{display:block;width:auto;height:auto;max-width:82%;max-height:calc(var(--h) * .5);object-fit:contain;transition:transform .2s}
+.mgrid img.sq{max-height:var(--h)}
+.mgrid img.wd{max-height:calc(var(--h) * .8);max-width:92%}
+.mgrid li:hover img{transform:scale(1.06) rotate(-2deg)}
+@media(max-width:820px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exp li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .stamp{display:inline-block;margin-top:28px;border:3px solid var(--yel);color:var(--yel);padding:6px 14px;font-family:"Rubik Mono One";font-size:14px;transform:rotate(-3deg)}
 .sample{font-family:"Special Elite";font-size:13px;opacity:.6;margin-top:18px}
 @media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}.pol{margin:10px auto 0;width:min(80%,360px)}}
@@ -153,9 +168,17 @@ clip-path:polygon(50% 0,61% 18%,82% 8%,80% 30%,100% 35%,86% 52%,100% 68%,79% 72%
         <p>Música é meu combustível: ela aparece nas zines da série Obsessão, nos pôsteres de festival e em quase tudo que eu faço.</p>
       </div>
       <ul class="tags"><li>identidade visual</li><li>editorial &amp; zines</li><li>pôsteres</li><li>key visual</li><li>motion design</li><li>direção de arte</li></ul>
+      <span class="exp-t">por onde passei</span>
+      <ul class="exp">
+        <li><span class="yr">2025 – 2026</span><b>Supermercados Mambo</b></li>
+        <li><span class="yr">2025</span><b>IDBDD MKT</b></li>
+        <li><span class="yr">2023 – 2025</span><b>Pop Communication</b></li>
+        <li><span class="yr">2023</span><b>A Criativo Marketing</b></li>
+      </ul>
       <span class="stamp">DISPONÍVEL · FREELA &amp; FIXO</span>
     </div>
   </div>
+  <div class="marcas"><h3>marcas que já atendi</h3><ul class="mgrid" id="mgrid"></ul></div>
 </section>
 
 <style>
@@ -284,6 +307,10 @@ const html=P.map((p,n)=>{
   <span class="lab"><b>${esc(p.t)}</b><i>${esc(p.s)} · ${esc(p.k)} · ${esc(p.y)}</i></span>
  </div>`}).join('');
 document.getElementById('grid').innerHTML=html;
+/* marcas que já atendi */
+const MARCAS=[['ilikia','Ilikia'],['mania','Mania de Churrasco',2],['guerlain','Guerlain'],['rehau','Rehau'],['festivalteen','Festival Teen',1],['rosewood','Rosewood São Paulo'],['brizza','Brizza Arezzo'],['tufiduek','Tufi Duek']];
+document.getElementById('mgrid').innerHTML=MARCAS.map(([id,n,sq])=>`<li><img src="img/marcas/${id}.png" alt="${n}" loading="lazy"${sq===1?' class="sq"':sq===2?' class="wd"':''}></li>`).join('');
+
 /* espera a imagem carregar (com limite de tempo) */
 function pronta(im,max){if(!im||(im.complete&&im.naturalWidth))return Promise.resolve();return Promise.race([new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})}).then(()=>im.decode&&im.decode().catch(()=>{})),new Promise(r=>setTimeout(r,max))]);}
 /* projetos entram pelos lados ao rolar */
