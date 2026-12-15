@@ -186,7 +186,16 @@ clip-path:polygon(50% 0,61% 18%,82% 8%,80% 30%,100% 35%,86% 52%,100% 68%,79% 72%
 .big{font-family:Anton;text-transform:uppercase;font-size:clamp(54px,9vw,132px);line-height:.9;margin:20px 0 0}
 .big em{font-style:normal;background:var(--yel);padding:0 .08em;display:inline-block;transform:rotate(-2deg)}
 .big s{text-decoration-color:var(--red);text-decoration-thickness:.09em}
-.mail{display:inline-block;margin-top:26px;font-family:"Special Elite";font-size:clamp(18px,2.2vw,26px);background:#fff;padding:10px 16px;box-shadow:4px 4px 0 var(--ink);transform:rotate(1deg);text-decoration:none;overflow-wrap:anywhere}
+.mailbox{margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.mail{border:0;cursor:pointer;color:var(--ink);text-align:left;position:relative;display:inline-block;font-family:"Special Elite";font-size:clamp(18px,2.2vw,26px);background:#fff;padding:10px 16px;box-shadow:4px 4px 0 var(--ink);transform:rotate(1deg);text-decoration:none;overflow-wrap:anywhere;transition:transform .15s}
+.mail:hover,.mail:focus-visible{transform:rotate(0) translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink);outline:none}
+.mail .ok{position:absolute;right:-10px;top:50%;translate:0 -50%;white-space:nowrap;font-family:"Permanent Marker";font-size:18px;background:var(--yel);padding:3px 10px;transform:rotate(-6deg);opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:2px 3px 0 rgba(0,0,0,.3)}
+.mail.copiado .ok{opacity:1}
+.mail-hint{font-family:"Special Elite";font-size:13px;opacity:.75}
+.mail-alt{display:flex;flex-wrap:wrap;gap:8px}
+.mail-alt a{font-family:"Special Elite";font-size:14px;text-decoration:none;color:var(--paper);background:var(--ink);padding:7px 12px;min-height:36px;display:inline-flex;align-items:center;transition:transform .15s}
+.mail-alt a:nth-child(2){background:var(--pink)}
+.mail-alt a:hover,.mail-alt a:focus-visible{transform:rotate(-2deg);outline:none}
 .tix{display:grid;gap:14px;list-style:none;margin:0;padding:0}
 .tix a,.tix span.t{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:12px 20px;text-decoration:none;font-family:Anton;font-size:24px;text-transform:uppercase;
 background:var(--c,#fff);color:var(--f,var(--ink));box-shadow:3px 4px 0 rgba(0,0,0,.25);transition:transform .15s;
@@ -204,7 +213,11 @@ footer{padding:22px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;just
     <div>
       <h2 class="cutt" aria-label="Contato"><img src="img/l/C3.webp" alt="" style="--r:-5deg;--y:3px"><img src="img/l/O4.webp" alt="" style="--r:6deg;--y:-3px"><img src="img/l/N1.webp" alt="" style="--r:-3deg;--y:3px"><img src="img/l/T4.webp" alt="" style="--r:4deg;--y:-3px"><img src="img/l/A3.webp" alt="" style="--r:-6deg;--y:3px"><img src="img/l/T2.webp" alt="" style="--r:5deg;--y:-3px"><img src="img/l/O2.webp" alt="" style="--r:-2deg;--y:3px"></h2>
       <p class="big">Bora <em>criar</em> algo junto?</p>
-      <a class="mail" href="mailto:leonardolimafe@gmail.com">leonardolimafe@gmail.com</a>
+      <div class="mailbox">
+        <button class="mail" type="button" id="mail" aria-label="Copiar e-mail leonardolimafe@gmail.com">leonardolimafe@gmail.com<span class="ok" aria-hidden="true">copiado! ✓</span></button>
+        <span class="mail-hint" id="mailhint" aria-live="polite">clica pra copiar</span>
+        <div class="mail-alt"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=leonardolimafe@gmail.com" target="_blank" rel="noopener">abrir no Gmail ↗</a><a href="mailto:leonardolimafe@gmail.com">app de e-mail</a></div>
+      </div>
     </div>
     <ul class="tix">
       <li><a href="https://www.behance.net/ferndsz" target="_blank" rel="noopener" style="--c:var(--blue);--f:#fff">Behance <small>/ferndsz ↗</small></a></li>
@@ -307,6 +320,15 @@ const html=P.map((p,n)=>{
   <span class="lab"><b>${esc(p.t)}</b><i>${esc(p.s)} · ${esc(p.k)} · ${esc(p.y)}</i></span>
  </div>`}).join('');
 document.getElementById('grid').innerHTML=html;
+
+/* copiar e-mail */
+{const b=document.getElementById('mail'),h=document.getElementById('mailhint'),E='leonardolimafe@gmail.com';let t;
+ b.addEventListener('click',async()=>{let ok=false;
+  try{await navigator.clipboard.writeText(E);ok=true}catch(e){
+   try{const r=document.createRange();r.selectNodeContents(b.firstChild);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');s.removeAllRanges()}catch(e2){}}
+  if(ok){b.classList.add('copiado');h.textContent='e-mail copiado, é só colar ✓';clearTimeout(t);t=setTimeout(()=>{b.classList.remove('copiado');h.textContent='clica pra copiar'},2200)}
+  else{h.textContent='não deu pra copiar automático, seleciona o e-mail acima'}
+ });}
 /* marcas que já atendi */
 const MARCAS=[['ilikia','Ilikia'],['mania','Mania de Churrasco',2],['guerlain','Guerlain'],['rehau','Rehau'],['festivalteen','Festival Teen',1],['rosewood','Rosewood São Paulo'],['brizza','Brizza Arezzo'],['tufiduek','Tufi Duek']];
 document.getElementById('mgrid').innerHTML=MARCAS.map(([id,n,sq])=>`<li><img src="img/marcas/${id}.png" alt="${n}" loading="lazy"${sq===1?' class="sq"':sq===2?' class="wd"':''}></li>`).join('');
